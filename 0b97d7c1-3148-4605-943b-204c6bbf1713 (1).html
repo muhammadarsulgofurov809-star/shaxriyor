@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy profil</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1976b9, #55a9d8);
+            padding: 50px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .form-box {
+            width: 380px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid white;
+            border-radius: 7px;
+            background: transparent;
+            color: white;
+            font-size: 18px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #dcecf5;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid white;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+            color: #1976b9;
+        }
+
+        .card {
+            width: 380px;
+            border: 2px solid white;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .card-title {
+            text-align: center;
+            padding: 14px;
+            font-size: 20px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(255,255,255,0.6);
+        }
+
+        .card-body {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+        }
+
+        .info {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .info span:first-child {
+            font-weight: bold;
+        }
+
+        .card-footer {
+            height: 40px;
+            border-top: 2px solid rgba(255,255,255,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 45px;
+            height: 8px;
+            background: #c7e5f5;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 25px;
+            }
+
+            .content {
+                flex-direction: column;
+            }
+
+            .form-box,
+            .card {
+                width: 100%;
+                max-width: 380px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="content">
+
+        <!-- FORM -->
+        <div class="form-box">
+
+            <input type="text" id="ism" placeholder="Ism">
+
+            <input type="text" id="familiya" placeholder="Familiya">
+
+            <input type="number" id="yosh" placeholder="Yosh">
+
+            <button onclick="saqlash()">Saqlash</button>
+
+        </div>
+
+
+        <!-- CARD -->
+        <div class="card">
+
+            <div class="card-title">
+                ID Karta
+            </div>
+
+            <div class="card-body">
+
+                <div class="avatar">
+                    👤
+                </div>
+
+                <div class="info">
+
+                    <div>
+                        <span>Ism:</span>
+                        <span id="cardIsm">[Input Data]</span>
+                    </div>
+
+                    <div>
+                        <span>Familiya:</span>
+                        <span id="cardFamiliya">[Input Data]</span>
+                    </div>
+
+                    <div>
+                        <span>Yosh:</span>
+                        <span id="cardYosh">[Input Data]</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function saqlash() {
+
+    let ism = document.getElementById("ism").value;
+    let familiya = document.getElementById("familiya").value;
+    let yosh = document.getElementById("yosh").value;
+
+    if (ism === "" || familiya === "" || yosh === "") {
+        alert("Barcha joylarni to'ldiring!");
+        return;
+    }
+
+    document.getElementById("cardIsm").textContent = ism;
+    document.getElementById("cardFamiliya").textContent = familiya;
+    document.getElementById("cardYosh").textContent = yosh;
+}
+
+</script>
+
+</body>
+</html>
